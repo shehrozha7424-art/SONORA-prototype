@@ -82,7 +82,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Device Home Header */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h1 className="text-xl font-semibold tracking-[0.14em] text-[var(--text-primary)]">
+          <h1 className="text-xl font-semibold tracking-[0.14em] text-[var(--text-primary)] leading-tight">
             SONORA
           </h1>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -94,7 +94,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           onClick={onImportFiles}
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] border border-[var(--accent-border)] text-white text-xs font-medium cursor-pointer transition-colors whitespace-nowrap shrink-0"
         >
-          <Upload className="w-3.5 h-3.5" />
+          <Upload className="w-3.5 h-3.5 shrink-0" />
           <span>Import Files</span>
         </button>
       </div>
@@ -106,14 +106,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             key={tile.view}
             type="button"
             onClick={() => onNavigate(tile.view)}
-            className="bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] border border-[var(--border)] hover:border-[var(--accent-border)] rounded-xl p-3.5 flex flex-col items-start gap-2.5 text-left cursor-pointer transition-colors min-h-[96px]"
+            className="bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] border border-[var(--border)] hover:border-[var(--accent-border)] rounded-xl p-3.5 flex flex-col items-start justify-between gap-3 text-left cursor-pointer transition-colors min-h-[100px]"
           >
-            <div className="w-9 h-9 rounded-lg bg-[var(--accent-soft)] text-[#b7a7de] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-lg bg-[var(--accent-soft)] text-[#b7a7de] flex items-center justify-center shrink-0">
               {tile.icon}
             </div>
-            <div>
-              <div className="text-sm font-semibold text-[var(--text-primary)]">{tile.label}</div>
-              <div className="text-[11.5px] text-[var(--text-secondary)] tabular-nums">
+            <div className="w-full min-w-0">
+              <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                {tile.label}
+              </div>
+              <div className="text-[11.5px] text-[var(--text-secondary)] tabular-nums truncate mt-0.5">
                 {tile.meta}
               </div>
             </div>
@@ -122,9 +124,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       </div>
 
       {/* Continue Reading & Now Playing */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch">
         {/* Continue Reading Card */}
-        <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between text-[11px] font-medium tracking-[0.06em] text-[var(--text-muted)]">
             <span>Continue Reading</span>
             {lastBook && (
@@ -144,7 +146,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <img
                   src={lastBook.coverDataUrl}
                   alt={lastBook.title}
-                  className="w-14 h-[74px] rounded-md object-cover border border-[var(--border)] bg-[var(--bg-surface-2)] shrink-0"
+                  className="w-[52px] h-[72px] rounded-md object-cover border border-[var(--border)] bg-[var(--bg-surface-2)] shrink-0 block"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
@@ -180,7 +182,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
 
         {/* Now Playing Card */}
-        <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between text-[11px] font-medium tracking-[0.06em] text-[var(--text-muted)]">
             <span>Now Playing</span>
             {activeAudio && (
@@ -192,7 +194,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
 
           {activeAudio ? (
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-3 min-w-0 my-auto">
               <button
                 type="button"
                 onClick={() =>
@@ -203,7 +205,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <img
                   src={activeAudio.item.coverDataUrl}
                   alt={activeAudio.item.title}
-                  className="w-16 h-16 rounded-lg object-cover border border-[var(--border)] bg-[var(--bg-surface-2)] shrink-0"
+                  className="w-16 h-16 rounded-lg object-cover border border-[var(--border)] bg-[var(--bg-surface-2)] shrink-0 block"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-[var(--text-primary)] truncate">

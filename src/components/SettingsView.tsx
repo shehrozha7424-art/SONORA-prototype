@@ -130,7 +130,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             role="switch"
             aria-checked={settings.autoSaveProgress}
             onClick={() => onUpdateSetting('autoSaveProgress', !settings.autoSaveProgress)}
-            className={`w-10 h-5 rounded-full border relative cursor-pointer transition-colors ${
+            className={`w-10 h-5 rounded-full border relative flex items-center cursor-pointer transition-colors ${
               settings.autoSaveProgress
                 ? 'bg-[var(--accent-soft)] border-[var(--accent-border)]'
                 : 'bg-[var(--bg-os)] border-[var(--border-strong)]'
@@ -216,7 +216,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             role="switch"
             aria-checked={settings.wifiConnected}
             onClick={() => onUpdateSetting('wifiConnected', !settings.wifiConnected)}
-            className={`w-10 h-5 rounded-full border relative cursor-pointer transition-colors ${
+            className={`w-10 h-5 rounded-full border relative flex items-center cursor-pointer transition-colors ${
               settings.wifiConnected
                 ? 'bg-[var(--accent-soft)] border-[var(--accent-border)]'
                 : 'bg-[var(--bg-os)] border-[var(--border-strong)]'

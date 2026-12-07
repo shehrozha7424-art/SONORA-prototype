@@ -309,13 +309,13 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
         </div>
 
         {/* Now Playing Deck */}
-        <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4 flex flex-col items-center justify-between gap-3 overflow-y-auto sonora-scroll">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl p-4 flex flex-col items-center justify-center gap-2.5 overflow-y-auto sonora-scroll">
           {activeTrack ? (
             <>
               <img
                 src={activeTrack.coverDataUrl}
                 alt={activeTrack.title}
-                className="w-32 h-32 rounded-xl object-cover border border-[var(--border)] bg-[var(--bg-os)] shrink-0"
+                className="w-28 h-28 rounded-xl object-cover border border-[var(--border)] bg-[var(--bg-os)] shrink-0 block"
               />
               <div className="text-center w-full min-w-0">
                 <h3 className="text-sm font-semibold text-[var(--text-primary)] truncate">

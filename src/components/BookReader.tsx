@@ -297,28 +297,28 @@ export const BookReader: React.FC<BookReaderProps> = ({
       data-reader-theme={readerTheme}
     >
       {/* Reader Top Bar */}
-      <div className="h-11 shrink-0 bg-[var(--r-surface)] border-b border-[var(--r-border)] text-[var(--r-text)] px-3 flex items-center justify-between gap-2">
+      <div className="min-h-11 py-1.5 shrink-0 bg-[var(--r-surface)] border-b border-[var(--r-border)] text-[var(--r-text)] px-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--r-border)] text-xs hover:opacity-80 cursor-pointer shrink-0"
+            className="h-7 inline-flex items-center gap-1 px-2.5 rounded-md border border-[var(--r-border)] text-xs hover:opacity-80 cursor-pointer shrink-0 whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Library</span>
           </button>
-          <span className="text-[13px] font-semibold truncate max-w-[180px] sm:max-w-[260px]">
+          <span className="text-[13px] font-semibold truncate max-w-[160px] sm:max-w-[260px]">
             {book.title}
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap md:flex-nowrap shrink-0">
           {(['light', 'dark', 'warm'] as ReaderTheme[]).map((theme) => (
             <button
               key={theme}
               type="button"
               onClick={() => onChangeTheme(theme)}
-              className={`px-2 py-1 rounded-md border text-xs capitalize cursor-pointer ${
+              className={`h-7 px-2 rounded-md border text-xs capitalize cursor-pointer whitespace-nowrap ${
                 readerTheme === theme
                   ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
                   : 'border-[var(--r-border)] hover:opacity-80'
@@ -336,7 +336,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
                 : onChangeFontSize(Math.max(13, readerFontSize - 1))
             }
             title="Decrease size"
-            className="px-2 py-1 rounded-md border border-[var(--r-border)] text-xs hover:opacity-80 cursor-pointer"
+            className="h-7 px-2 rounded-md border border-[var(--r-border)] text-xs hover:opacity-80 cursor-pointer whitespace-nowrap"
           >
             A−
           </button>
@@ -348,7 +348,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
                 : onChangeFontSize(Math.min(25, readerFontSize + 1))
             }
             title="Increase size"
-            className="px-2 py-1 rounded-md border border-[var(--r-border)] text-xs hover:opacity-80 cursor-pointer"
+            className="h-7 px-2 rounded-md border border-[var(--r-border)] text-xs hover:opacity-80 cursor-pointer whitespace-nowrap"
           >
             A+
           </button>
@@ -358,7 +358,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
             onClick={handleBookmarkClick}
             title="Toggle bookmark on this page"
             aria-label="Toggle bookmark"
-            className={`px-2 py-1 rounded-md border text-xs inline-flex items-center cursor-pointer ${
+            className={`h-7 px-2 rounded-md border text-xs inline-flex items-center justify-center cursor-pointer ${
               isCurrentBookmarked
                 ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
                 : 'border-[var(--r-border)] hover:opacity-80'
@@ -369,7 +369,7 @@ export const BookReader: React.FC<BookReaderProps> = ({
           <button
             type="button"
             onClick={() => setBookmarksOpen((v) => !v)}
-            className="px-2 py-1 rounded-md border border-[var(--r-border)] text-xs hover:opacity-80 cursor-pointer"
+            className="h-7 px-2.5 rounded-md border border-[var(--r-border)] text-xs hover:opacity-80 cursor-pointer whitespace-nowrap"
           >
             Bookmarks ({bookBookmarks.length})
           </button>
