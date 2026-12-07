@@ -1,0 +1,6 @@
+{
+  "name": "SONORA",
+  "description": "A calm, distraction-free handheld reading and music device operating system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
